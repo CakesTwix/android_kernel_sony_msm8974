@@ -1125,6 +1125,21 @@ config EVENTFD
 
 	  If unsure, say Y.
 
+choice
+  prompt "bpf() implementation"
+  default BPF_NONE
+
+config NULLBPF_SYSCALL
+  bool "bpf() system call emulation"
+  help
+    Enable the bpf() system call emulator for
+    legacy non-BPF kernel or during AOSP bringup.
+
+config BPF_NONE
+  bool "None"
+
+endchoice
+
 config SHMEM
 	bool "Use full shmem filesystem" if EXPERT
 	default y
